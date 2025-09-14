@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos</title>
+
+    <link rel="stylesheet" href="contacto.css">
+    <link rel="icon" href="contactoIcon.png" type="image/png">
+    <link rel="manifest" href="./manifest.json"/>
+</head>
+<script>
+    //Check that service workers are supported
+    if ("serviceWorker" in navigator) {
+        //Use the window load event to keep the peage load performant
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js");
+        });
+    }
+</script>
+
+<body>
+    <h1>Agenda de Contactos</h1>
+    <header>
+        <form id="new-task-form">
+            <input type="text" name="nombre-input" id="nombre-input" placeholder="Nombre" />
+            <input type="number" name="telefono-input" id="telefono-input" placeholder="Teléfono de contacto" />
+            <input type="email" name="correo-input" id="correo-input" placeholder="Correo" />
+            <input type="submit" id="new-task-submit" value="Agregar Contacto"/>
+        </form>
+        <br>
+        <br>
+        <search>
+        <label for="inputBuscador">Buscar:</label>
+        <input id="inputBuscador" type="search" placeholder="Introduce tu búsqueda...">
+    </search>
+    </header>
+    <main>
+        <section class="task-list">
+            <h2>Mis contactos</h2>
+            <div id="tasks">
+                <div class="task">
+                    <div class="content">
+                        <table id="tabla">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Telefono</th>
+                                    <th scope="col">Correo</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-body">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"
+        integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="contacto.js"></script>
+</body>
+
+</html>
